@@ -39,3 +39,7 @@ Windows 电脑通过手机共享网络联网。同一部手机同时提供 USB �
 这是本地派生试用版，并非上游作者的官方发行版。独立 SSH 模式需要在自己的节点配置中启用 `client-per-connection: true`；下载包不会携带任何用户的代理凭据、Claude 登录数据或个人资源配置。软件的安全检查机制保留，客户端原有更新来源不会因上传到本仓库而自动改变。
 
 完整技术结果和已知限制见仓库的 `docs/validation.md`；构建方法与上游来源见 `BUILDING.md` 和 `THIRD_PARTY_NOTICES.md`。
+
+## 许可
+
+本仓库采用按组件区分的混合许可：DuskRain 保留上游 MIT，Mihomo 保留 GPL v3 及子组件许可，本次原创诊断工具与指定文档采用 MIT。图像、上游工作流和其他第三方内容保留各自许可。具体范围见 [LICENSE.md](LICENSE.md)。

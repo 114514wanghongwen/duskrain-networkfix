@@ -16,3 +16,5 @@ Mihomo 与 Dusk/Cage 作为不同进程运行；MIT 文本不替代 Mihomo 的 G
 `components/mihomo/test/config/example.org-key.pem` 与 `example.org.pem` 是上游 Git 提交内已经公开的测试证书素材，不是用户提供的代理密钥；上游示例配置及协议测试中的固定示例密钥也保留其公开来源。这里为保持上游测试和示例完整性而原样保留这些素材。新增 SSH fixture 在测试时生成临时密钥。诊断测试中的认证字符串是合成测试值，不是实际用户认证信息。
 
 上游工作流按文本保存于 `docs/upstream-workflows/mihomo/`，不位于有效 `.github/workflows/` 目录，也不执行。源码归档自动生成的 `DELIVERY-STATUS.txt` 已排除，避免把制备阶段的待验收状态误作当前状态；实际有限验收摘要在 `docs/validation.md`。
+
+本次原创的 `diagnostics/**`、根目录 `README.md`、`BUILDING.md`、`THIRD_PARTY_NOTICES.md`、`.gitignore`、`LICENSE.md` 及 `docs/validation.md` 按 MIT 许可提供，署名为 `114514wanghongwen contributors`。授权范围见 [LICENSE.md](LICENSE.md)，完整条款见 [LICENSES/MIT.txt](LICENSES/MIT.txt)。该授权不覆盖或替代上述上游组件、工作流、图像与其他第三方内容的原有许可。
