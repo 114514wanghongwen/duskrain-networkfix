@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <AssemblyName>DuskRain</AssemblyName>
+    <AssemblyTitle>恩情的claude</AssemblyTitle>
+    <Product>恩情的claude</Product>
+    <Description>基于 Claude Cage 的个人 Windows 工作台</Description>
+    <Authors>Sylvain Zimmer; Claude Cage contributors</Authors>
+    <RootNamespace>Cage.Windows</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../VERSION').Trim())</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../packaging/windows/Cage.ico</ApplicationIcon>
+    <PathMap>$(MSBuildProjectDirectory)=/_/desktop/windows</PathMap>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <EmbeddedResource Include="../../packaging/windows/DuskRain.png" LogicalName="Cage.PersonalBrand.png" />
+    <EmbeddedResource Include="../../packaging/windows/welcome-kim-jong-un-2019.webp" LogicalName="DuskRain.WelcomePortrait.webp" />
+    <EmbeddedResource Include="../../packaging/windows/welcome-dprk-emblem.webp" LogicalName="DuskRain.StateEmblem.webp" />
+    <EmbeddedResource Include="../../packaging/windows/welcome-assembly-hall.webp" LogicalName="DuskRain.AssemblyHall.webp" />
+    <EmbeddedResource Include="PersonalWorkbench.css" LogicalName="Cage.PersonalWorkbench.css" />
+    <EmbeddedResource Include="PersonalWorkbench.js" LogicalName="Cage.PersonalWorkbench.js" />
+    <EmbeddedResource Include="PersonalTranslator.css" LogicalName="Cage.PersonalTranslator.css" />
+    <EmbeddedResource Include="PersonalTranslator.js" LogicalName="Cage.PersonalTranslator.js" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+  </ItemGroup>
+  <Target Name="RemoveUnusedWebView2WpfReference" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup><Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" /></ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,46 @@
+# Generated build output; source and public test fixtures stay tracked.
+**/bin/
+**/obj/
+**/build/
+**/dist/
+**/artifacts/
+**/Releases/
+**/.vs/
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+*.user
+*.suo
+.DS_Store
+
+# Runtime/release packages are separate attachments, not source commits.
+/runtime/
+/runtime-source/
+/downloads/
+/release-assets/
+*.exe
+*.dll
+*.pdb
+*.nupkg
+*.msi
+*.msix
+*.qcow2
+*.vhd
+*.vhdx
+
+# Local-only profiles, credentials and measurement results.
+/profiles/
+/private-backups/
+/user-data/
+/diagnostics/private-configs/
+/diagnostics/results/
+/.env
+/.env.*
+/config.json
+/sources.json
+/proxy.yaml
+/host-network.json
+/website-ssh.json
+
+# Do not blanket-ignore *.pem, *.key or config.yaml: upstream public fixtures
+# and example/source files are intentionally retained in component directories.

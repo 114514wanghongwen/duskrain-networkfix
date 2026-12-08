@@ -1,0 +1,56 @@
+Claude Cage
+Copyright (c) 2026 Claude Cage contributors (MIT, see LICENSE)
+Based on agent-vm.
+
+The Cage desktop bundle additionally includes React, xterm.js, Lucide,
+noVNC (MPL-2.0, including the modifications in internal/cage/novnc-patch.py),
+and the separately executed Mihomo core (GPL-3.0).
+Their license texts and source notices are distributed in Contents/Resources/licenses.
+Mihomo's corresponding source is distributed alongside the macOS release.
+PDF metadata processing additionally uses pdfcpu, hhrutter/tiff and
+xdg-go/stringprep. Their license texts are included in THIRD_PARTY_LICENSES.
+The root MIT license does not replace these third-party license terms.
+
+agent-vm
+Copyright (c) 2026 Sylvain Zimmer (MIT, see LICENSE)
+
+agent-vm is built from, and its release binaries contain, the following
+projects. Their licenses and notices are in THIRD_PARTY_LICENSES, and
+`agent-vm licenses` prints them.
+
+  Lima              https://github.com/lima-vm/lima                   Apache-2.0
+  sshocker          https://github.com/lima-vm/sshocker               Apache-2.0
+  gvisor-tap-vsock  https://github.com/containers/gvisor-tap-vsock    Apache-2.0
+  pkg/sftp          https://github.com/pkg/sftp                       BSD-2-Clause
+
+The third_party/ folder contains the dependency source compiled into Cage.
+Files in the bundled Lima, sshocker, gvisor-tap-vsock and pkg/sftp components
+include modifications by agent-vm and Cage contributors. Their original
+license headers and notices are retained. The patch files carry the code
+changes used for the bundled components.
+
+The NOTICE of Lima is reproduced in THIRD_PARTY_LICENSES, as section 4(d) of
+the Apache License 2.0 asks.
+
+DuskRain Windows home artwork
+
+"Mansudae Assembly Hall.JPG" by Nicor, photographed on 5 August 2012.
+Source: https://commons.wikimedia.org/wiki/File:Mansudae_Assembly_Hall.JPG
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+(https://creativecommons.org/licenses/by-sa/3.0/).
+The bundled photograph is resized and encoded as WebP. The workbench displays
+it with reduced saturation and feathered edges. This adapted photograph is
+also available under CC BY-SA 3.0.
+
+"Kim Jong-un April 2019 (cropped).jpg" depicts the 25 April 2019 meeting in
+Vladivostok. Photo by Alexei Nikolsky, The Presidential Press and Information
+Office, www.kremlin.ru. Licensed under Creative Commons Attribution 4.0
+International (https://creativecommons.org/licenses/by/4.0/). The Commons
+crop is resized, encoded as WebP, and displayed in grayscale with a soft edge.
+Original: http://www.kremlin.ru/events/president/news/60363/photos
+Source: https://commons.wikimedia.org/wiki/File:Kim_Jong-un_April_2019_%28cropped%29.jpg
+
+"Emblem of North Korea.svg" was redrawn by DasREDeemr. The Commons file page
+identifies the artwork as public domain. Its transparent rendering is bundled
+as WebP and displayed as a monochrome watermark.
+Source: https://commons.wikimedia.org/wiki/File:Emblem_of_North_Korea.svg

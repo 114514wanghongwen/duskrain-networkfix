@@ -1,0 +1,835 @@
+{
+  "schema": "proxy-regression/v1",
+  "synthetic_fixture": true,
+  "rounds": [
+    {
+      "proxy_label": "current",
+      "repetition": 1,
+      "expected_paths": [
+        "proxy"
+      ],
+      "exit_before": {
+        "address_sha256": "fixture-same-exit"
+      },
+      "exit_after": {
+        "address_sha256": "fixture-same-exit"
+      },
+      "download": {
+        "ok": true,
+        "body_bytes": 1000000,
+        "body_start_s": 10,
+        "body_end_s": 30,
+        "body_started_utc": "2026-12-08T12:00:10Z",
+        "body_ended_utc": "2026-12-08T12:00:30Z"
+      },
+      "body_budget": {
+        "within_limit": true
+      },
+      "http_probes": [
+        {
+          "path": "proxy",
+          "start_s": 1,
+          "end_s": 1.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 3,
+          "end_s": 3.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 5,
+          "end_s": 5.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 11,
+          "end_s": 11.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 15,
+          "end_s": 15.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 19,
+          "end_s": 19.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 31,
+          "end_s": 31.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        },
+        {
+          "path": "proxy",
+          "start_s": 33,
+          "end_s": 33.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        },
+        {
+          "path": "proxy",
+          "start_s": 35,
+          "end_s": 35.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        }
+      ],
+      "summary": {
+        "load_body_seconds": 20,
+        "load_complete": true,
+        "paths": {
+          "proxy": {
+            "phases": {
+              "before": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "during": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "after": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "transition": {
+                "count": 0,
+                "valid_count": 0,
+                "successes": 0,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": null,
+                "median_success_s": null,
+                "p95_success_s": null
+              },
+              "unclassified": {
+                "count": 0,
+                "valid_count": 0,
+                "successes": 0,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": null,
+                "median_success_s": null,
+                "p95_success_s": null
+              }
+            },
+            "valid_for_comparison": true
+          }
+        },
+        "issues": [],
+        "exit_consistency": "same",
+        "node_tcp_phases": {
+          "before": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "during": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "after": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "transition": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "unclassified": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          }
+        },
+        "host_resource_samples_by_phase": {
+          "before": 0,
+          "during": 0,
+          "after": 0,
+          "unclassified": 0
+        },
+        "status": "eligible_for_comparison"
+      }
+    },
+    {
+      "proxy_label": "candidate",
+      "repetition": 1,
+      "expected_paths": [
+        "proxy"
+      ],
+      "exit_before": {
+        "address_sha256": "fixture-same-exit"
+      },
+      "exit_after": {
+        "address_sha256": "fixture-same-exit"
+      },
+      "download": {
+        "ok": true,
+        "body_bytes": 1000000,
+        "body_start_s": 10,
+        "body_end_s": 30,
+        "body_started_utc": "2026-12-08T12:00:10Z",
+        "body_ended_utc": "2026-12-08T12:00:30Z"
+      },
+      "body_budget": {
+        "within_limit": true
+      },
+      "http_probes": [
+        {
+          "path": "proxy",
+          "start_s": 1,
+          "end_s": 1.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 3,
+          "end_s": 3.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 5,
+          "end_s": 5.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 11,
+          "end_s": 11.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 15,
+          "end_s": 15.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 19,
+          "end_s": 19.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 31,
+          "end_s": 31.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        },
+        {
+          "path": "proxy",
+          "start_s": 33,
+          "end_s": 33.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        },
+        {
+          "path": "proxy",
+          "start_s": 35,
+          "end_s": 35.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        }
+      ],
+      "summary": {
+        "load_body_seconds": 20,
+        "load_complete": true,
+        "paths": {
+          "proxy": {
+            "phases": {
+              "before": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "during": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "after": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "transition": {
+                "count": 0,
+                "valid_count": 0,
+                "successes": 0,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": null,
+                "median_success_s": null,
+                "p95_success_s": null
+              },
+              "unclassified": {
+                "count": 0,
+                "valid_count": 0,
+                "successes": 0,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": null,
+                "median_success_s": null,
+                "p95_success_s": null
+              }
+            },
+            "valid_for_comparison": true
+          }
+        },
+        "issues": [],
+        "exit_consistency": "same",
+        "node_tcp_phases": {
+          "before": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "during": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "after": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "transition": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "unclassified": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          }
+        },
+        "host_resource_samples_by_phase": {
+          "before": 0,
+          "during": 0,
+          "after": 0,
+          "unclassified": 0
+        },
+        "status": "eligible_for_comparison"
+      }
+    },
+    {
+      "proxy_label": "current",
+      "repetition": 2,
+      "expected_paths": [
+        "proxy"
+      ],
+      "exit_before": {
+        "address_sha256": "fixture-same-exit"
+      },
+      "exit_after": {
+        "address_sha256": "fixture-same-exit"
+      },
+      "download": {
+        "ok": true,
+        "body_bytes": 1000000,
+        "body_start_s": 10,
+        "body_end_s": 30,
+        "body_started_utc": "2026-12-08T12:00:10Z",
+        "body_ended_utc": "2026-12-08T12:00:30Z"
+      },
+      "body_budget": {
+        "within_limit": true
+      },
+      "http_probes": [
+        {
+          "path": "proxy",
+          "start_s": 1,
+          "end_s": 1.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 3,
+          "end_s": 3.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 5,
+          "end_s": 5.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 11,
+          "end_s": 11.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 15,
+          "end_s": 15.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 19,
+          "end_s": 19.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 31,
+          "end_s": 31.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        },
+        {
+          "path": "proxy",
+          "start_s": 33,
+          "end_s": 33.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        },
+        {
+          "path": "proxy",
+          "start_s": 35,
+          "end_s": 35.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        }
+      ],
+      "summary": {
+        "load_body_seconds": 20,
+        "load_complete": true,
+        "paths": {
+          "proxy": {
+            "phases": {
+              "before": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "during": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "after": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "transition": {
+                "count": 0,
+                "valid_count": 0,
+                "successes": 0,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": null,
+                "median_success_s": null,
+                "p95_success_s": null
+              },
+              "unclassified": {
+                "count": 0,
+                "valid_count": 0,
+                "successes": 0,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": null,
+                "median_success_s": null,
+                "p95_success_s": null
+              }
+            },
+            "valid_for_comparison": true
+          }
+        },
+        "issues": [],
+        "exit_consistency": "same",
+        "node_tcp_phases": {
+          "before": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "during": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "after": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "transition": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "unclassified": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          }
+        },
+        "host_resource_samples_by_phase": {
+          "before": 0,
+          "during": 0,
+          "after": 0,
+          "unclassified": 0
+        },
+        "status": "eligible_for_comparison"
+      }
+    },
+    {
+      "proxy_label": "candidate",
+      "repetition": 2,
+      "expected_paths": [
+        "proxy"
+      ],
+      "exit_before": {
+        "address_sha256": "fixture-same-exit"
+      },
+      "exit_after": {
+        "address_sha256": "fixture-same-exit"
+      },
+      "download": {
+        "ok": true,
+        "body_bytes": 1000000,
+        "body_start_s": 10,
+        "body_end_s": 30,
+        "body_started_utc": "2026-12-08T12:00:10Z",
+        "body_ended_utc": "2026-12-08T12:00:30Z"
+      },
+      "body_budget": {
+        "within_limit": true
+      },
+      "http_probes": [
+        {
+          "path": "proxy",
+          "start_s": 1,
+          "end_s": 1.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 3,
+          "end_s": 3.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 5,
+          "end_s": 5.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "before"
+        },
+        {
+          "path": "proxy",
+          "start_s": 11,
+          "end_s": 11.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 19,
+          "end_s": 19.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "during"
+        },
+        {
+          "path": "proxy",
+          "start_s": 31,
+          "end_s": 31.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        },
+        {
+          "path": "proxy",
+          "start_s": 33,
+          "end_s": 33.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        },
+        {
+          "path": "proxy",
+          "start_s": 35,
+          "end_s": 35.5,
+          "ok": true,
+          "measurement_valid": true,
+          "total_s": 0.5,
+          "phase": "after"
+        }
+      ],
+      "summary": {
+        "load_body_seconds": 20,
+        "load_complete": true,
+        "paths": {
+          "proxy": {
+            "phases": {
+              "before": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "during": {
+                "count": 2,
+                "valid_count": 2,
+                "successes": 2,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "after": {
+                "count": 3,
+                "valid_count": 3,
+                "successes": 3,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": 0.0,
+                "median_success_s": 0.5,
+                "p95_success_s": 0.5
+              },
+              "transition": {
+                "count": 0,
+                "valid_count": 0,
+                "successes": 0,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": null,
+                "median_success_s": null,
+                "p95_success_s": null
+              },
+              "unclassified": {
+                "count": 0,
+                "valid_count": 0,
+                "successes": 0,
+                "failures": 0,
+                "invalid_measurements": 0,
+                "failure_rate": null,
+                "median_success_s": null,
+                "p95_success_s": null
+              }
+            },
+            "valid_for_comparison": false
+          }
+        },
+        "issues": [
+          "proxy:insufficient_samples:during"
+        ],
+        "exit_consistency": "same",
+        "node_tcp_phases": {
+          "before": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "during": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "after": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "transition": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          },
+          "unclassified": {
+            "count": 0,
+            "failures": 0,
+            "median_connect_ms": null,
+            "p95_connect_ms": null
+          }
+        },
+        "host_resource_samples_by_phase": {
+          "before": 0,
+          "during": 0,
+          "after": 0,
+          "unclassified": 0
+        },
+        "status": "inconclusive"
+      }
+    }
+  ]
+}
