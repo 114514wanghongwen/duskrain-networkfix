@@ -1,44 +1,41 @@
 # Claude-Cage 中更稳定、更快速的网络传输（手机共享网络实践）
 
-这是一次 DuskRain 网络问题排查后整理的**本地派生源码项目**：升级完整 Cage 运行组件，补齐 Windows 界面兼容，并在 Mihomo 中加入可选的独立 SSH 连接模式。它不是 DuskRain、Claude-Cage 或 Mihomo 作者的官方版本。
+**DuskRain 1.1.1-networkfix.1 · 网络改进试用版**
 
-## 手机共享网络环境与用户反馈
+这次改进来自我在手机共享网络环境下使用 DuskRain / Claude-Cage 的实际经历。我希望在下载、看视频和使用 Claude 时，网络都能更顺畅、更稳定。
 
-本次实践使用 **Windows 电脑**，同一部手机的 **USB 网络共享与 Wi-Fi 热点同时存在**。已核对的 DuskRain/Cage 实际出站流量走 **USB 共享 → SSH 代理节点 → 目标服务**；手机 Wi-Fi 热点不是另一条独立运营商对照网络。
+## 我的使用环境
 
-用户反馈，下载和看视频时的**界面读数从原来的几十 KB 至几百 KB 级，变为几十 MB 级**。用户还补充：
+Windows 电脑通过手机共享网络联网。同一部手机同时提供 USB 网络共享和 Wi-Fi 热点，本次客户端实际使用的是 USB 共享路径，再经 SSH 代理节点访问目标服务。
 
-> 新的延迟一直控制在一百多毫秒以内
+## 我观察到的变化
 
-以上为使用者在本次手机共享网络环境下的日常体验反馈。项目尚未收录对应测速日志，也未将这组读数作为受控吞吐测试复测。延迟指用户观察到的网络指标；受控请求测试、实际 Claude 回复和已知限制见下文。
+更新前，下载或看视频时，界面的上下行流量读数有时会在一段时间内只有几十 KB，最多几百 KB。一有任务或下载负载，延迟就容易突然升高，严重时还会断开连接。
 
-## 受控验证与项目内容
+更新后，我已经观察到几十 MB 级的流量读数。现在看到的网络延迟也一直控制在“一百多毫秒”，日常使用明显顺畅了。
 
-原验证环境已启用受控试用，Claude Desktop 与 Claude Code 均取得实际回复。两轮 HTTPS 探测合计 **57/58 成功**，第二轮仍有一次约 **4 秒的客机连接超时**，所以不能声称问题已经彻底解决，也没有长期稳定性保证。
+这些是我在当前手机共享网络环境下的实际体验反馈。对应测速日志尚未收录，KB/MB 级读数没有作为受控吞吐测试复测；这里的延迟是网络指标。其他网络和设备上的效果还需要各自验证。
 
-**直接使用 Windows 程序：**进入 [Releases 下载页面](https://github.com/114514wanghongwen/duskrain-networkfix/releases/tag/v1.1.1-networkfix.1)，下载 `DuskRain-1.1.1-networkfix.1-windows-x64.zip`，完整解压后运行 `DuskRain.exe`。切换前先退出正在运行的 DuskRain，保留旧安装和用户数据。
+## 这次做了哪些改进
 
-**本仓库文件和 GitHub 的 “Source code” 下载项是源码。**自行构建请先读 [BUILDING.md](BUILDING.md)；源码 ZIP 不能直接当作客户端启动。
+- 更新完整的 Cage 运行组件，并补齐 DuskRain Windows 界面兼容。
+- 在代理核心中加入可选的独立 SSH 连接模式，尝试减少多个传输共用连接时相互影响的情况。
+- 整理对应源码、构建说明、许可证和验证记录，方便后续继续改进。
 
-| 目录 | 内容 |
-|---|---|
-| `client/` | DuskRain Windows 外壳、运行组件校验及原有测试 |
-| `components/mihomo/` | 基于 Mihomo 1.19.34 的完整修改源码和 SSH 生命周期测试 |
-| `diagnostics/` | 有预算限制的诊断 harness，以及可离线运行的 20 项测试 |
-| `docs/validation.md` | 测试结果、实际验收范围和已知限制 |
-| `docs/upstream-workflows/` | 上游工作流的历史文本副本，不会作为 GitHub Actions 执行 |
+此前的两轮受控 HTTPS 探测共 **57/58 次成功**，仍出现过一次约 4 秒的连接超时；Claude Desktop 与 Claude Code 均取得了实际回复，20 项离线诊断测试通过。这份试用版已经有改善，但还需要更长时间和更多场景的验证。
 
-本地版本使用 DuskRain `1.1.1-networkfix.1`、Cage `0.2.5` 和 Mihomo `v1.19.34-duskrain-isolated-ssh.1`。来源基线与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。Dusk 更新地址仍保留原项目的固定公共仓库；将源码上传到新 GitHub 仓库不会自动改变客户端更新来源。
+## 特别感谢
 
-独立 SSH 模式让不同转发 TCP 流使用不同 SSH transport，减少某一条传输停顿对其他流的影响。默认共享模式仍保留，独立模式需要显式配置 `client-per-connection: true`。它会增加连接建立和认证开销；这组空闲对照中请求通常额外耗时约 1 秒，首轮独立路径的转场阶段也出现过一次超时。不要把它理解为可以消除无线链路、服务器或目标服务的全部故障。
+特别感谢 **duskrain吕神**，感谢他提供的 DuskRain 客户端基础，以及在使用和排查过程中的交流与帮助。
 
-先运行不需要代理配置的离线检查：
+也感谢 Claude-Cage、Mihomo 及相关开源项目的开发者，让这次尝试有了可以研究和继续改进的基础。
 
-```powershell
-Set-Location diagnostics
-python -B -m unittest -v test_proxy_regression_harness test_shared_transport_probe
-```
+## 下载与使用
 
-源码中没有用户的运行配置、真实凭据、实际出口 IP、用户邮箱或会话日志。诊断工具只有显式传入 `--run` 才会启动网络测量；测试使用合成 fixture。请把自己的配置、密钥、测试输出和运行包留在 Git 忽略的本地目录中，不要提交到公共仓库。
+- 需要直接运行 Windows 程序，请下载 **`DuskRain-1.1.1-networkfix.1-windows-x64.zip`**，完整解压后运行其中的 `DuskRain.exe`。切换前先退出正在运行的 DuskRain，保留旧安装和用户数据。
+- 需要查看或修改源码，请下载 **`DuskRain-1.1.1-networkfix.1-source.zip`**，或浏览本仓库。
+- `SHA256SUMS.txt` 提供附件校验值。GitHub 自动生成的 “Source code” 文件也是源码，不能直接当客户端启动。
 
-本项目没有启用 GitHub Actions。Mihomo 上游的三个工作流已移到 `docs/upstream-workflows/mihomo/` 并改为 `.txt`；如将来需要 CI 或自动发布，应先单独审查再配置。
+这是本地派生试用版，并非上游作者的官方发行版。独立 SSH 模式需要在自己的节点配置中启用 `client-per-connection: true`；下载包不会携带任何用户的代理凭据、Claude 登录数据或个人资源配置。软件的安全检查机制保留，客户端原有更新来源不会因上传到本仓库而自动改变。
+
+完整技术结果和已知限制见仓库的 `docs/validation.md`；构建方法与上游来源见 `BUILDING.md` 和 `THIRD_PARTY_NOTICES.md`。
